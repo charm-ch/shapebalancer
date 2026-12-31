@@ -4,9 +4,7 @@
 
 English | [简体中文](README_zh.md)
 
-Official implementation and reproducibility artifacts for:
-
-> **ShapeBalancer: Cross-Group Cost-Aware Scheduling with Distribution Preservation for Dynamic-Shape Generative Training**
+Official implementation of ShapeBalancer.
 
 ShapeBalancer is a drop-in runtime scheduling and video token-packing framework for synchronous distributed training of dynamic-shape image and video generative models (e.g., PixArt-Sigma, Open-Sora). It minimizes cross-group barrier synchronization skew without modifying model architectures, loss functions, or long-run bucket sampling distributions.
 

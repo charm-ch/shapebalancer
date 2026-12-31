@@ -4,9 +4,7 @@
 
 [English](README.md) | 简体中文
 
-以下论文的官方实现与可复现产物：
-
-> **ShapeBalancer: Cross-Group Cost-Aware Scheduling with Distribution Preservation for Dynamic-Shape Generative Training**
+ShapeBalancer 的官方实现。
 
 ShapeBalancer 是一个即插即用的运行时调度与视频 token 打包（token-packing）框架，面向动态形状（dynamic-shape）图像与视频生成模型（如 PixArt-Sigma、Open-Sora）的同步分布式训练。它在不修改模型架构、损失函数或长期分桶采样分布的前提下，最小化跨组屏障同步偏斜（cross-group barrier synchronization skew）。
 
