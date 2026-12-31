@@ -64,17 +64,3 @@ PYTHONPATH=src:. python tools/audit_p0_full.py
 ## 开源协议
 
 本项目基于 [Apache License 2.0](LICENSE) 协议发布。第三方数据集与预训练权重的许可详情请参阅 [LICENSES.md](LICENSES.md)。
-
-## 引用
-
-如果 ShapeBalancer 对你的研究有所帮助，请引用：
-
-```bibtex
-@article{shapebalancer2026,
-  title   = {ShapeBalancer: Cross-Group Cost-Aware Scheduling with Distribution Preservation for Dynamic-Shape Generative Training},
-  author  = {The ShapeBalancer Authors},
-  journal = {IEEE Transactions on Multimedia},
-  year    = {2026},
-  note    = {Under review}
-}
-```

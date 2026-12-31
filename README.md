@@ -64,17 +64,3 @@ Pretrained weights (PixArt-Sigma XL/2, OpenSora-STDiT-v3, OpenSora-VAE-v1.2, CLI
 ## License
 
 This project is released under the [Apache License 2.0](LICENSE). See [LICENSES.md](LICENSES.md) for third-party dataset and pretrained-weight license details.
-
-## Citation
-
-If you find ShapeBalancer useful in your research, please cite:
-
-```bibtex
-@article{shapebalancer2026,
-  title   = {ShapeBalancer: Cross-Group Cost-Aware Scheduling with Distribution Preservation for Dynamic-Shape Generative Training},
-  author  = {The ShapeBalancer Authors},
-  journal = {IEEE Transactions on Multimedia},
-  year    = {2026},
-  note    = {Under review}
-}
-```
