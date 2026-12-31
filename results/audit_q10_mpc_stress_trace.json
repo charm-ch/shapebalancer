@@ -1,0 +1,540 @@
+{
+  "audit": "Q10_mpc_stress_and_memory_fallback",
+  "config": {
+    "steps": 500,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "world_size": 8,
+    "device_memory_limit_mb": 18000.0
+  },
+  "five_bucket_initial_state": [
+    {
+      "bucket_id": "img_512_square",
+      "shape_type": "image",
+      "height": 512,
+      "width": 512,
+      "frames": 1,
+      "target_probability": 0.55,
+      "batch_size": 8,
+      "min_batch_size": 1,
+      "max_batch_size": 12,
+      "gradient_accumulation": 1,
+      "parallel_mode": "dp",
+      "sp_shards": 1,
+      "dsp_enabled": false
+    },
+    {
+      "bucket_id": "img_768_portrait",
+      "shape_type": "image",
+      "height": 896,
+      "width": 640,
+      "frames": 1,
+      "target_probability": 0.2,
+      "batch_size": 4,
+      "min_batch_size": 1,
+      "max_batch_size": 8,
+      "gradient_accumulation": 1,
+      "parallel_mode": "dp",
+      "sp_shards": 1,
+      "dsp_enabled": false
+    },
+    {
+      "bucket_id": "img_1024_square",
+      "shape_type": "image",
+      "height": 1024,
+      "width": 1024,
+      "frames": 1,
+      "target_probability": 0.13,
+      "batch_size": 2,
+      "min_batch_size": 1,
+      "max_batch_size": 4,
+      "gradient_accumulation": 1,
+      "parallel_mode": "dp",
+      "sp_shards": 1,
+      "dsp_enabled": false
+    },
+    {
+      "bucket_id": "vid_16_512_square",
+      "shape_type": "video",
+      "height": 512,
+      "width": 512,
+      "frames": 16,
+      "target_probability": 0.09,
+      "batch_size": 2,
+      "min_batch_size": 1,
+      "max_batch_size": 3,
+      "gradient_accumulation": 1,
+      "parallel_mode": "sp",
+      "sp_shards": 2,
+      "dsp_enabled": false
+    },
+    {
+      "bucket_id": "vid_32_512_wide",
+      "shape_type": "video",
+      "height": 512,
+      "width": 768,
+      "frames": 32,
+      "target_probability": 0.03,
+      "batch_size": 1,
+      "min_batch_size": 1,
+      "max_batch_size": 2,
+      "gradient_accumulation": 2,
+      "parallel_mode": "dsp",
+      "sp_shards": 4,
+      "dsp_enabled": true
+    }
+  ],
+  "single_mpc_decision_trace": {
+    "step": 50,
+    "device_memory_limit_mb": 18000.0,
+    "global_mean_step_time_ms": 902.8305,
+    "global_p95_step_time_ms": 1774.0522,
+    "strict_cost_matching": true,
+    "tunings": [
+      {
+        "bucket_id": "img_512_square",
+        "old_batch_size": 8,
+        "new_batch_size": 9,
+        "old_gradient_accumulation": 1,
+        "new_gradient_accumulation": 1,
+        "target_probability_delta": 0.0,
+        "reason": "MPC uses memory headroom; predicted 9284 MB"
+      },
+      {
+        "bucket_id": "img_768_portrait",
+        "old_batch_size": 4,
+        "new_batch_size": 5,
+        "old_gradient_accumulation": 1,
+        "new_gradient_accumulation": 1,
+        "target_probability_delta": 0.0,
+        "reason": "MPC uses memory headroom; predicted 10549 MB"
+      },
+      {
+        "bucket_id": "vid_16_512_square",
+        "old_batch_size": 2,
+        "new_batch_size": 3,
+        "old_gradient_accumulation": 1,
+        "new_gradient_accumulation": 1,
+        "target_probability_delta": 0.0,
+        "reason": "MPC uses memory headroom; predicted 11046 MB"
+      },
+      {
+        "bucket_id": "vid_32_512_wide",
+        "old_batch_size": 1,
+        "new_batch_size": 2,
+        "old_gradient_accumulation": 2,
+        "new_gradient_accumulation": 2,
+        "target_probability_delta": 0.0,
+        "reason": "MPC uses memory headroom; predicted 10617 MB"
+      },
+      {
+        "bucket_id": "img_1024_square",
+        "old_batch_size": 2,
+        "new_batch_size": 3,
+        "old_gradient_accumulation": 1,
+        "new_gradient_accumulation": 1,
+        "target_probability_delta": 0.0,
+        "reason": "MPC uses memory headroom; predicted 11898 MB"
+      }
+    ]
+  },
+  "a4_mpc_vs_heuristic": [
+    {
+      "variant": "heuristic",
+      "ablation": "A4",
+      "workload": "long-tail",
+      "component": "MPC controller",
+      "mean_step_time_ms": {
+        "mean": 934.382952,
+        "std": 3.341003
+      },
+      "p95_step_time_ms": {
+        "mean": 1318.208997,
+        "std": 2.548348
+      },
+      "p99_step_time_ms": {
+        "mean": 4514.253024,
+        "std": 472.601605
+      },
+      "post_adaptation_p99_step_time_ms": {
+        "mean": 4772.426119,
+        "std": 471.280943
+      },
+      "tail_step_max_share_pct": {
+        "mean": 12.0,
+        "std": 2.778489
+      },
+      "mean_idle_time_ms": {
+        "mean": 55.098063,
+        "std": 0.950162
+      },
+      "p95_idle_time_ms": {
+        "mean": 169.466923,
+        "std": 3.323811
+      },
+      "peak_memory_mb": {
+        "mean": 11359.324717,
+        "std": 15.024352
+      },
+      "latent_tokens_per_second": {
+        "mean": 453469.343597,
+        "std": 1017.247582
+      },
+      "adaptation_steps": {
+        "mean": 500.0,
+        "std": 0.0
+      },
+      "controller_decisions": {
+        "mean": 6.0,
+        "std": 0.0
+      },
+      "update_ms": {
+        "mean": 1.66735,
+        "std": 0.097187
+      }
+    },
+    {
+      "variant": "mpc",
+      "ablation": "A4",
+      "workload": "long-tail",
+      "component": "MPC controller",
+      "mean_step_time_ms": {
+        "mean": 1027.990617,
+        "std": 0.808725
+      },
+      "p95_step_time_ms": {
+        "mean": 1745.684253,
+        "std": 1.867227
+      },
+      "p99_step_time_ms": {
+        "mean": 1755.600832,
+        "std": 1.11493
+      },
+      "post_adaptation_p99_step_time_ms": {
+        "mean": 1758.812084,
+        "std": 3.835898
+      },
+      "tail_step_max_share_pct": {
+        "mean": 6.4,
+        "std": 0.916515
+      },
+      "mean_idle_time_ms": {
+        "mean": 48.898163,
+        "std": 0.762779
+      },
+      "p95_idle_time_ms": {
+        "mean": 141.443366,
+        "std": 2.465843
+      },
+      "peak_memory_mb": {
+        "mean": 11528.254786,
+        "std": 0.256788
+      },
+      "latent_tokens_per_second": {
+        "mean": 512690.559912,
+        "std": 1164.553657
+      },
+      "adaptation_steps": {
+        "mean": 500.0,
+        "std": 0.0
+      },
+      "controller_decisions": {
+        "mean": 6.0,
+        "std": 0.0
+      },
+      "update_ms": {
+        "mean": 18.519339,
+        "std": 0.067683
+      }
+    },
+    {
+      "variant": "heuristic",
+      "ablation": "A4",
+      "workload": "drift",
+      "component": "MPC controller",
+      "mean_step_time_ms": {
+        "mean": 1621.160476,
+        "std": 8.887144
+      },
+      "p95_step_time_ms": {
+        "mean": 5122.701282,
+        "std": 4.395521
+      },
+      "p99_step_time_ms": {
+        "mean": 5971.136611,
+        "std": 9.650996
+      },
+      "post_adaptation_p99_step_time_ms": {
+        "mean": 5975.161701,
+        "std": 6.724004
+      },
+      "tail_step_max_share_pct": {
+        "mean": 34.066667,
+        "std": 0.305505
+      },
+      "mean_idle_time_ms": {
+        "mean": 70.610614,
+        "std": 1.168567
+      },
+      "p95_idle_time_ms": {
+        "mean": 284.727106,
+        "std": 2.690054
+      },
+      "peak_memory_mb": {
+        "mean": 12252.76416,
+        "std": 0.587395
+      },
+      "latent_tokens_per_second": {
+        "mean": 434116.319556,
+        "std": 1453.672874
+      },
+      "adaptation_steps": {
+        "mean": 500.0,
+        "std": 0.0
+      },
+      "controller_decisions": {
+        "mean": 6.0,
+        "std": 0.0
+      },
+      "update_ms": {
+        "mean": 1.466767,
+        "std": 0.059976
+      }
+    },
+    {
+      "variant": "mpc",
+      "ablation": "A4",
+      "workload": "drift",
+      "component": "MPC controller",
+      "mean_step_time_ms": {
+        "mean": 1205.188219,
+        "std": 6.295583
+      },
+      "p95_step_time_ms": {
+        "mean": 1759.551409,
+        "std": 1.400622
+      },
+      "p99_step_time_ms": {
+        "mean": 1765.5852,
+        "std": 0.274047
+      },
+      "post_adaptation_p99_step_time_ms": {
+        "mean": 1765.745196,
+        "std": 0.228607
+      },
+      "tail_step_max_share_pct": {
+        "mean": 34.466667,
+        "std": 0.305505
+      },
+      "mean_idle_time_ms": {
+        "mean": 53.098835,
+        "std": 0.893043
+      },
+      "p95_idle_time_ms": {
+        "mean": 138.218147,
+        "std": 3.746749
+      },
+      "peak_memory_mb": {
+        "mean": 11527.955905,
+        "std": 0.962818
+      },
+      "latent_tokens_per_second": {
+        "mean": 865974.386392,
+        "std": 706.040905
+      },
+      "adaptation_steps": {
+        "mean": 500.0,
+        "std": 0.0
+      },
+      "controller_decisions": {
+        "mean": 6.0,
+        "std": 0.0
+      },
+      "update_ms": {
+        "mean": 16.539322,
+        "std": 0.310348
+      }
+    },
+    {
+      "variant": "heuristic",
+      "ablation": "A4",
+      "workload": "burst",
+      "component": "MPC controller",
+      "mean_step_time_ms": {
+        "mean": 1354.134639,
+        "std": 2.720862
+      },
+      "p95_step_time_ms": {
+        "mean": 4271.633967,
+        "std": 5.545114
+      },
+      "p99_step_time_ms": {
+        "mean": 5117.22216,
+        "std": 5.16425
+      },
+      "post_adaptation_p99_step_time_ms": {
+        "mean": 5119.535437,
+        "std": 6.038856
+      },
+      "tail_step_max_share_pct": {
+        "mean": 21.466667,
+        "std": 0.46188
+      },
+      "mean_idle_time_ms": {
+        "mean": 58.317201,
+        "std": 0.390419
+      },
+      "p95_idle_time_ms": {
+        "mean": 208.064465,
+        "std": 7.041336
+      },
+      "peak_memory_mb": {
+        "mean": 11423.537095,
+        "std": 83.804265
+      },
+      "latent_tokens_per_second": {
+        "mean": 449902.777995,
+        "std": 1016.595703
+      },
+      "adaptation_steps": {
+        "mean": 500.0,
+        "std": 0.0
+      },
+      "controller_decisions": {
+        "mean": 6.0,
+        "std": 0.0
+      },
+      "update_ms": {
+        "mean": 1.662006,
+        "std": 0.082499
+      }
+    },
+    {
+      "variant": "mpc",
+      "ablation": "A4",
+      "workload": "burst",
+      "component": "MPC controller",
+      "mean_step_time_ms": {
+        "mean": 1108.723561,
+        "std": 1.693418
+      },
+      "p95_step_time_ms": {
+        "mean": 1759.803353,
+        "std": 0.906349
+      },
+      "p99_step_time_ms": {
+        "mean": 1765.102828,
+        "std": 1.048583
+      },
+      "post_adaptation_p99_step_time_ms": {
+        "mean": 1765.444101,
+        "std": 0.601129
+      },
+      "tail_step_max_share_pct": {
+        "mean": 22.6,
+        "std": 0.4
+      },
+      "mean_idle_time_ms": {
+        "mean": 48.789505,
+        "std": 0.559525
+      },
+      "p95_idle_time_ms": {
+        "mean": 135.835816,
+        "std": 3.161669
+      },
+      "peak_memory_mb": {
+        "mean": 11527.575505,
+        "std": 1.349403
+      },
+      "latent_tokens_per_second": {
+        "mean": 808743.64485,
+        "std": 1852.435416
+      },
+      "adaptation_steps": {
+        "mean": 500.0,
+        "std": 0.0
+      },
+      "controller_decisions": {
+        "mean": 6.0,
+        "std": 0.0
+      },
+      "update_ms": {
+        "mean": 16.808322,
+        "std": 0.32331
+      }
+    }
+  ],
+  "a7_memory_fallback": [
+    {
+      "variant": "no_memory_fallback",
+      "ablation": "A7",
+      "workload": "memory-pressure",
+      "component": "memory-aware fallback",
+      "oom_rate_pct": {
+        "mean": 54.758333,
+        "std": 0.60329
+      },
+      "memory_violation_steps": {
+        "mean": 2190.333333,
+        "std": 24.131584
+      },
+      "mean_peak_memory_mb": {
+        "mean": 18902.815548,
+        "std": 93.191547
+      },
+      "max_peak_memory_mb": {
+        "mean": 29298.70752,
+        "std": 1.921614
+      },
+      "mean_effective_batch_size": {
+        "mean": 4.0,
+        "std": 0.0
+      },
+      "mean_gradient_accumulation": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "planned_steps": {
+        "mean": 4000.0,
+        "std": 0.0
+      }
+    },
+    {
+      "variant": "memory_fallback",
+      "ablation": "A7",
+      "workload": "memory-pressure",
+      "component": "memory-aware fallback",
+      "oom_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "memory_violation_steps": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mean_peak_memory_mb": {
+        "mean": 8563.232398,
+        "std": 0.228239
+      },
+      "max_peak_memory_mb": {
+        "mean": 8648.71895,
+        "std": 0.059826
+      },
+      "mean_effective_batch_size": {
+        "mean": 4.0,
+        "std": 0.0
+      },
+      "mean_gradient_accumulation": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "planned_steps": {
+        "mean": 4000.0,
+        "std": 0.0
+      }
+    }
+  ]
+}

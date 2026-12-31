@@ -1,0 +1,407 @@
+{
+  "audit": "Q5_offline_calibration_top1_ranking",
+  "hardware_reference": "8xAscend 910B2 measured per-bucket median step times (PixArt-Sigma XL/2, JourneyDB 12-bucket)",
+  "bucket_prediction_accuracy": {
+    "prior_mape_pct": 104.6238,
+    "calibrated_mape_pct": 8.0376,
+    "prior_kendall_tau": 0.873016,
+    "calibrated_kendall_tau": 0.873016,
+    "per_bucket": [
+      {
+        "bucket_id": "image_h1024_w1024",
+        "measured_910b_ms": 292.1968,
+        "prior_ms": 535.0524,
+        "calibrated_ms": 273.9224,
+        "prior_ape_pct": 83.1137,
+        "calibrated_ape_pct": 6.2541
+      },
+      {
+        "bucket_id": "image_h1024_w1536",
+        "measured_910b_ms": 543.6571,
+        "prior_ms": 1104.7011,
+        "calibrated_ms": 542.4952,
+        "prior_ape_pct": 103.1981,
+        "calibrated_ape_pct": 0.2137
+      },
+      {
+        "bucket_id": "image_h1536_w1024",
+        "measured_910b_ms": 545.5187,
+        "prior_ms": 1104.7011,
+        "calibrated_ms": 542.4952,
+        "prior_ape_pct": 102.5047,
+        "calibrated_ape_pct": 0.5542
+      },
+      {
+        "bucket_id": "image_h896_w1600",
+        "measured_910b_ms": 504.9886,
+        "prior_ms": 932.4429,
+        "calibrated_ms": 462.2824,
+        "prior_ape_pct": 84.6463,
+        "calibrated_ape_pct": 8.4569
+      },
+      {
+        "bucket_id": "image_h1536_w1536",
+        "measured_910b_ms": 869.0855,
+        "prior_ms": 2361.8274,
+        "calibrated_ms": 1112.5483,
+        "prior_ape_pct": 171.7601,
+        "calibrated_ape_pct": 28.0137
+      },
+      {
+        "bucket_id": "image_h1024_w1792",
+        "measured_910b_ms": 637.9896,
+        "prior_ms": 1470.0561,
+        "calibrated_ms": 710.5771,
+        "prior_ape_pct": 130.4201,
+        "calibrated_ape_pct": 11.3775
+      },
+      {
+        "bucket_id": "image_h1280_w1024",
+        "measured_910b_ms": 452.2862,
+        "prior_ms": 793.0332,
+        "calibrated_ms": 396.8007,
+        "prior_ape_pct": 75.3388,
+        "calibrated_ape_pct": 12.2678
+      },
+      {
+        "bucket_id": "image_h1664_w960",
+        "measured_910b_ms": 567.6309,
+        "prior_ms": 1136.6725,
+        "calibrated_ms": 557.3078,
+        "prior_ape_pct": 100.2485,
+        "calibrated_ape_pct": 1.8186
+      },
+      {
+        "bucket_id": "image_h896_w1728",
+        "measured_910b_ms": 549.6228,
+        "prior_ms": 1073.2016,
+        "calibrated_ms": 527.8793,
+        "prior_ape_pct": 95.2615,
+        "calibrated_ape_pct": 3.9561
+      },
+      {
+        "bucket_id": "image_h1792_w1024",
+        "measured_910b_ms": 639.5082,
+        "prior_ms": 1470.0561,
+        "calibrated_ms": 710.5771,
+        "prior_ape_pct": 129.8729,
+        "calibrated_ape_pct": 11.1131
+      },
+      {
+        "bucket_id": "image_h1344_w1024",
+        "measured_910b_ms": 473.0249,
+        "prior_ms": 865.917,
+        "calibrated_ms": 431.1037,
+        "prior_ape_pct": 83.0595,
+        "calibrated_ape_pct": 8.8624
+      },
+      {
+        "bucket_id": "image_h1728_w896",
+        "measured_910b_ms": 547.3815,
+        "prior_ms": 1073.2016,
+        "calibrated_ms": 527.8793,
+        "prior_ape_pct": 96.061,
+        "calibrated_ape_pct": 3.5628
+      }
+    ]
+  },
+  "target_pool_1200_waves": {
+    "total_waves": 1200,
+    "top1_changed_waves": 161,
+    "top1_change_rate_pct": 13.4167,
+    "mean_delta_cal_minus_prior_ms_on_changed": -253.1071,
+    "net_saved_ms_total": 40750.243,
+    "sample_changed_waves": [
+      {
+        "step": 15,
+        "cal_wave": [
+          "image_h1024_w1536",
+          "image_h1024_w1792",
+          "image_h1024_w1792",
+          "image_h1024_w1792",
+          "image_h1024_w1792",
+          "image_h1792_w1024",
+          "image_h1792_w1024",
+          "image_h1792_w1024"
+        ],
+        "prior_wave": [
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1536_w1024",
+          "image_h1536_w1024",
+          "image_h1664_w960",
+          "image_h1664_w960",
+          "image_h896_w1600"
+        ],
+        "cal_measured_ms": 639.508,
+        "prior_measured_ms": 567.631,
+        "delta_cal_minus_prior_ms": 71.877
+      },
+      {
+        "step": 19,
+        "cal_wave": [
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1344_w1024",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600"
+        ],
+        "prior_wave": [
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024"
+        ],
+        "cal_measured_ms": 504.989,
+        "prior_measured_ms": 292.197,
+        "delta_cal_minus_prior_ms": 212.792
+      },
+      {
+        "step": 25,
+        "cal_wave": [
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1536_w1024",
+          "image_h1536_w1024",
+          "image_h1536_w1024"
+        ],
+        "prior_wave": [
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536"
+        ],
+        "cal_measured_ms": 545.519,
+        "prior_measured_ms": 869.086,
+        "delta_cal_minus_prior_ms": -323.567
+      },
+      {
+        "step": 28,
+        "cal_wave": [
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024"
+        ],
+        "prior_wave": [
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536"
+        ],
+        "cal_measured_ms": 292.197,
+        "prior_measured_ms": 869.086,
+        "delta_cal_minus_prior_ms": -576.889
+      },
+      {
+        "step": 40,
+        "cal_wave": [
+          "image_h1280_w1024",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600"
+        ],
+        "prior_wave": [
+          "image_h1344_w1024",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600",
+          "image_h896_w1600"
+        ],
+        "cal_measured_ms": 504.989,
+        "prior_measured_ms": 504.989,
+        "delta_cal_minus_prior_ms": 0.0
+      },
+      {
+        "step": 53,
+        "cal_wave": [
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024"
+        ],
+        "prior_wave": [
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1536_w1024",
+          "image_h1536_w1024",
+          "image_h1664_w960",
+          "image_h1664_w960",
+          "image_h1664_w960"
+        ],
+        "cal_measured_ms": 292.197,
+        "prior_measured_ms": 567.631,
+        "delta_cal_minus_prior_ms": -275.434
+      },
+      {
+        "step": 64,
+        "cal_wave": [
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1536_w1024",
+          "image_h1536_w1024",
+          "image_h1536_w1024",
+          "image_h896_w1600"
+        ],
+        "prior_wave": [
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024"
+        ],
+        "cal_measured_ms": 545.519,
+        "prior_measured_ms": 292.197,
+        "delta_cal_minus_prior_ms": 253.322
+      },
+      {
+        "step": 66,
+        "cal_wave": [
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024"
+        ],
+        "prior_wave": [
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536"
+        ],
+        "cal_measured_ms": 292.197,
+        "prior_measured_ms": 869.086,
+        "delta_cal_minus_prior_ms": -576.889
+      },
+      {
+        "step": 67,
+        "cal_wave": [
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1024_w1536",
+          "image_h1536_w1024",
+          "image_h1536_w1024",
+          "image_h1536_w1024",
+          "image_h896_w1600"
+        ],
+        "prior_wave": [
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536"
+        ],
+        "cal_measured_ms": 545.519,
+        "prior_measured_ms": 869.086,
+        "delta_cal_minus_prior_ms": -323.567
+      },
+      {
+        "step": 68,
+        "cal_wave": [
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024",
+          "image_h1024_w1024"
+        ],
+        "prior_wave": [
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536",
+          "image_h1536_w1536"
+        ],
+        "cal_measured_ms": 292.197,
+        "prior_measured_ms": 869.086,
+        "delta_cal_minus_prior_ms": -576.889
+      }
+    ]
+  },
+  "bounded_stream_w128_3seeds": {
+    "per_seed": [
+      {
+        "seed": 2027,
+        "total_waves": 1200,
+        "top1_changed_waves": 154,
+        "top1_change_rate_pct": 12.8333,
+        "mean_delta_cal_minus_prior_ms_on_changed": 157.3311,
+        "net_saved_ms_total": -24228.984
+      },
+      {
+        "seed": 2028,
+        "total_waves": 1200,
+        "top1_changed_waves": 196,
+        "top1_change_rate_pct": 16.3333,
+        "mean_delta_cal_minus_prior_ms_on_changed": 86.9888,
+        "net_saved_ms_total": -17049.813
+      },
+      {
+        "seed": 2029,
+        "total_waves": 1200,
+        "top1_changed_waves": 166,
+        "top1_change_rate_pct": 13.8333,
+        "mean_delta_cal_minus_prior_ms_on_changed": 76.5336,
+        "net_saved_ms_total": -12704.572
+      }
+    ],
+    "mean_top1_change_rate_pct": 14.3333,
+    "mean_net_saved_ms_total": -17994.456
+  }
+}

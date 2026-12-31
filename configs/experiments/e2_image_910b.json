@@ -1,0 +1,37 @@
+{
+  "experiment": "E2_image_main_910b",
+  "paper_tables": ["Main Table III", "Supp. Table XV (Main)"],
+  "backend": "npu",
+  "platform": "8x Ascend 910B (64 GB HBM)",
+  "model": "PixArt-Sigma XL/2 (pixart_sigma_xl_2_1024_ms, BF16, embed_dim=1152, depth=28, heads=16, patch=2)",
+  "optimizer": "SGD (lr=1e-5, constant schedule, grad_clip_norm=1.0)",
+  "steps": {"total": 1200, "warmup": 200, "measured": 1000},
+  "seeds": [2027, 2028, 2029],
+  "effective_batch": {"m": 1, "u": 1, "B": 8, "groups": 8},
+  "device_memory_limit_mb": 64000.0,
+  "scheduler": {
+    "policy": "shape_balancer",
+    "lookahead_horizon": 4,
+    "lookahead_beam_width": 16,
+    "distribution_tolerance": 0.04,
+    "wave_cost_cohesion": true,
+    "strict_cost_matching": true,
+    "exact_wave_guard_legacy_run": false,
+    "exact_wave_guard_upgraded": true
+  },
+  "calibration": {
+    "min_records": 16,
+    "refit_interval": 16,
+    "ridge_alpha": 0.2,
+    "clamp_calibration_scale": true,
+    "scale_clip": [0.02, 4.0],
+    "calibration_time_field": "step_time",
+    "warmup_profile_steps_per_bucket": 1
+  },
+  "controller": {
+    "update_interval": 20,
+    "use_mpc": true,
+    "allow_batch_growth": false,
+    "mpc_beam_width": 64
+  }
+}

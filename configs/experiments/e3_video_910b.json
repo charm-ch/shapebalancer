@@ -1,0 +1,41 @@
+{
+  "experiment": "E3_video_packed_910b",
+  "paper_tables": ["Main Table V", "Main Table VIII(b)", "Supp. Table XII", "Supp. Fig. 6"],
+  "backend": "npu",
+  "attention_backend": "torch_npu.npu_fusion_attention.TND",
+  "platform": "8x Ascend 910B (64 GB HBM)",
+  "model": "OpenSora-STDiT-v3 + OpenSora-VAE-v1.2 (Open-Sora v1.2.0, BF16)",
+  "optimizer": "AdamW (lr=1e-4, constant schedule, default betas=(0.9,0.999), weight_decay=0.01)",
+  "steps": {"total": 1000, "warmup_excluded": 5, "measured_post_warmup": 995},
+  "seeds": [2027, 2028, 2029],
+  "runner": "integrations/opensora/run_e3_packing_smoke.py",
+  "planner": "src/shape_balancer/e3_online_planner.py (OnlineE3Planner, repaired_stack=true)",
+  "window_protocol": {
+    "logical_batch_size": 16,
+    "world_size": 8,
+    "token_budget_per_pack": 30240,
+    "lookahead_horizon": 4,
+    "cross_step_movement": false,
+    "empty_ranks_allowed": false
+  },
+  "default_planning_weights": {
+    "makespan": 1.0,
+    "hccl_wait": 1.0,
+    "mixed_hw": 0.15,
+    "token_slack": 0.05,
+    "strict_rank_balance": true
+  },
+  "video_mpc": {
+    "update_interval": 100,
+    "candidate_actions": 16,
+    "makespan_wait_grid": [[1.0, 0.5], [1.0, 1.0], [1.0, 1.5], [1.25, 1.0]],
+    "mixed_hw_grid": [0.02, 0.15],
+    "strict_rank_balance_grid": [true, false]
+  },
+  "meta_cost_model": {
+    "cross_seed_leave_one_out": true,
+    "warmup_adapt_steps": [0, 1, 2, 3, 4],
+    "adapt_sgd_steps": 100,
+    "hardware_descriptor": "910b"
+  }
+}

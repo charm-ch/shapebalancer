@@ -1,0 +1,2179 @@
+{
+  "config": {
+    "metadata": "<path>/journeydb_200k_metadata.jsonl",
+    "pretrained_dir": "<path>/pixart_sigma_xl_2_1024_ms",
+    "policies": [
+      "stream_sb_exact_k1_rt1",
+      "stream_tokensort_guard",
+      "stream_costsort_guard",
+      "stream_sb_exact_k1_rt0",
+      "stream_sb_exact_k4_rt1",
+      "stream_sb_exact_k4_rt0",
+      "stream_costsort_anchor_guard",
+      "stream_sb_exact_k1_rt1_d16",
+      "stream_costsort_anchor_guard_d16"
+    ],
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "steps": 1200,
+    "warmup_steps": 200,
+    "window_size": 128,
+    "tolerance": 0.04,
+    "backend": "npu"
+  },
+  "calibrated_bucket_step_ms": {
+    "image_h1024_w1024": 330.1443,
+    "image_h1024_w1536": 579.7295,
+    "image_h1536_w1024": 579.5691,
+    "image_h896_w1600": 534.0705,
+    "image_h1536_w1536": 966.8665,
+    "image_h1024_w1792": 704.4234,
+    "image_h1280_w1024": 463.6099,
+    "image_h1664_w960": 604.4368,
+    "image_h896_w1728": 582.966,
+    "image_h1792_w1024": 698.4723,
+    "image_h1344_w1024": 494.9769,
+    "image_h1728_w896": 583.8814
+  },
+  "summary_by_policy": {
+    "stream_sb_exact_k1_rt1": {
+      "throughput_img_per_h": {
+        "n": 3,
+        "mean": 69786.4333,
+        "std": 1821.3806,
+        "ci95_half": 4524.9254
+      },
+      "e2e_non_overlap_throughput_img_per_h": {
+        "n": 3,
+        "mean": 69221.1,
+        "std": 1733.9012,
+        "ci95_half": 4307.597
+      },
+      "mean_ms": {
+        "n": 3,
+        "mean": 412.878,
+        "std": 10.9373,
+        "ci95_half": 27.1718
+      },
+      "e2e_with_sched_ms_mean": {
+        "n": 3,
+        "mean": 416.2347,
+        "std": 10.5745,
+        "ci95_half": 26.2706
+      },
+      "sched_ms_per_wave_mean": {
+        "n": 3,
+        "mean": 1.2543,
+        "std": 0.0778,
+        "ci95_half": 0.1933
+      },
+      "p95_ms": {
+        "n": 3,
+        "mean": 636.9287,
+        "std": 50.5367,
+        "ci95_half": 125.5502
+      },
+      "p99_ms": {
+        "n": 3,
+        "mean": 971.8653,
+        "std": 0.7142,
+        "ci95_half": 1.7742
+      },
+      "est_idle_ms": {
+        "n": 3,
+        "mean": 16.37,
+        "std": 13.2642,
+        "ci95_half": 32.9529
+      },
+      "violating_waves_from_step1": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "peak_mid_drift_after_w22": {
+        "n": 3,
+        "mean": 0.033,
+        "std": 0.0012,
+        "ci95_half": 0.0031
+      },
+      "measured_window_max_drift": {
+        "n": 3,
+        "mean": 0.0049,
+        "std": 0.0021,
+        "ci95_half": 0.0053
+      },
+      "max_sample_delay_waves": {
+        "n": 3,
+        "mean": 152.3333,
+        "std": 5.8595,
+        "ci95_half": 14.5569
+      },
+      "mean_sample_delay_waves": {
+        "n": 3,
+        "mean": 3.2243,
+        "std": 0.4172,
+        "ci95_half": 1.0366
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 499.29,
+        "std": 10.9736,
+        "ci95_half": 27.2622
+      }
+    },
+    "stream_tokensort_guard": {
+      "throughput_img_per_h": {
+        "n": 3,
+        "mean": 47815.09,
+        "std": 104.9908,
+        "ci95_half": 260.8326
+      },
+      "e2e_non_overlap_throughput_img_per_h": {
+        "n": 3,
+        "mean": 47582.95,
+        "std": 102.3855,
+        "ci95_half": 254.3603
+      },
+      "mean_ms": {
+        "n": 3,
+        "mean": 602.3223,
+        "std": 1.3219,
+        "ci95_half": 3.284
+      },
+      "e2e_with_sched_ms_mean": {
+        "n": 3,
+        "mean": 605.2607,
+        "std": 1.3015,
+        "ci95_half": 3.2334
+      },
+      "sched_ms_per_wave_mean": {
+        "n": 3,
+        "mean": 0.2191,
+        "std": 0.004,
+        "ci95_half": 0.01
+      },
+      "p95_ms": {
+        "n": 3,
+        "mean": 966.004,
+        "std": 0.5776,
+        "ci95_half": 1.435
+      },
+      "p99_ms": {
+        "n": 3,
+        "mean": 968.8033,
+        "std": 0.7379,
+        "ci95_half": 1.8331
+      },
+      "est_idle_ms": {
+        "n": 3,
+        "mean": 260.9603,
+        "std": 0.8069,
+        "ci95_half": 2.0046
+      },
+      "violating_waves_from_step1": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "peak_mid_drift_after_w22": {
+        "n": 3,
+        "mean": 0.04,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "measured_window_max_drift": {
+        "n": 3,
+        "mean": 0.0054,
+        "std": 0.0005,
+        "ci95_half": 0.0013
+      },
+      "max_sample_delay_waves": {
+        "n": 3,
+        "mean": 78.0,
+        "std": 41.2189,
+        "ci95_half": 102.4018
+      },
+      "mean_sample_delay_waves": {
+        "n": 3,
+        "mean": 4.929,
+        "std": 0.074,
+        "ci95_half": 0.1839
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 730.8633,
+        "std": 2.4663,
+        "ci95_half": 6.1271
+      }
+    },
+    "stream_costsort_guard": {
+      "throughput_img_per_h": {
+        "n": 3,
+        "mean": 47823.5767,
+        "std": 112.7324,
+        "ci95_half": 280.0653
+      },
+      "e2e_non_overlap_throughput_img_per_h": {
+        "n": 3,
+        "mean": 47572.5367,
+        "std": 92.7828,
+        "ci95_half": 230.504
+      },
+      "mean_ms": {
+        "n": 3,
+        "mean": 602.2157,
+        "std": 1.421,
+        "ci95_half": 3.5303
+      },
+      "e2e_with_sched_ms_mean": {
+        "n": 3,
+        "mean": 605.3927,
+        "std": 1.1821,
+        "ci95_half": 2.9367
+      },
+      "sched_ms_per_wave_mean": {
+        "n": 3,
+        "mean": 0.2169,
+        "std": 0.0009,
+        "ci95_half": 0.0022
+      },
+      "p95_ms": {
+        "n": 3,
+        "mean": 965.8793,
+        "std": 0.2872,
+        "ci95_half": 0.7136
+      },
+      "p99_ms": {
+        "n": 3,
+        "mean": 968.291,
+        "std": 0.4254,
+        "ci95_half": 1.0569
+      },
+      "est_idle_ms": {
+        "n": 3,
+        "mean": 261.272,
+        "std": 1.5871,
+        "ci95_half": 3.943
+      },
+      "violating_waves_from_step1": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "peak_mid_drift_after_w22": {
+        "n": 3,
+        "mean": 0.04,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "measured_window_max_drift": {
+        "n": 3,
+        "mean": 0.0054,
+        "std": 0.0005,
+        "ci95_half": 0.0013
+      },
+      "max_sample_delay_waves": {
+        "n": 3,
+        "mean": 78.0,
+        "std": 41.2189,
+        "ci95_half": 102.4018
+      },
+      "mean_sample_delay_waves": {
+        "n": 3,
+        "mean": 4.9283,
+        "std": 0.076,
+        "ci95_half": 0.1889
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 730.47,
+        "std": 2.2454,
+        "ci95_half": 5.5784
+      }
+    },
+    "stream_sb_exact_k1_rt0": {
+      "throughput_img_per_h": {
+        "n": 3,
+        "mean": 61091.9667,
+        "std": 2793.4299,
+        "ci95_half": 6939.8247
+      },
+      "e2e_non_overlap_throughput_img_per_h": {
+        "n": 3,
+        "mean": 60679.1967,
+        "std": 2804.2133,
+        "ci95_half": 6966.6143
+      },
+      "mean_ms": {
+        "n": 3,
+        "mean": 472.0627,
+        "std": 21.0721,
+        "ci95_half": 52.3501
+      },
+      "e2e_with_sched_ms_mean": {
+        "n": 3,
+        "mean": 475.2877,
+        "std": 21.4434,
+        "ci95_half": 53.2727
+      },
+      "sched_ms_per_wave_mean": {
+        "n": 3,
+        "mean": 1.1452,
+        "std": 0.0324,
+        "ci95_half": 0.0805
+      },
+      "p95_ms": {
+        "n": 3,
+        "mean": 666.3457,
+        "std": 48.561,
+        "ci95_half": 120.642
+      },
+      "p99_ms": {
+        "n": 3,
+        "mean": 971.1603,
+        "std": 0.3899,
+        "ci95_half": 0.9686
+      },
+      "est_idle_ms": {
+        "n": 3,
+        "mean": 94.983,
+        "std": 27.812,
+        "ci95_half": 69.0943
+      },
+      "violating_waves_from_step1": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "peak_mid_drift_after_w22": {
+        "n": 3,
+        "mean": 0.0362,
+        "std": 0.0027,
+        "ci95_half": 0.0068
+      },
+      "measured_window_max_drift": {
+        "n": 3,
+        "mean": 0.0054,
+        "std": 0.002,
+        "ci95_half": 0.0051
+      },
+      "max_sample_delay_waves": {
+        "n": 3,
+        "mean": 375.6667,
+        "std": 49.2375,
+        "ci95_half": 122.3227
+      },
+      "mean_sample_delay_waves": {
+        "n": 3,
+        "mean": 3.8503,
+        "std": 0.3155,
+        "ci95_half": 0.7838
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 571.3767,
+        "std": 25.1388,
+        "ci95_half": 62.4533
+      }
+    },
+    "stream_sb_exact_k4_rt1": {
+      "throughput_img_per_h": {
+        "n": 3,
+        "mean": 67600.2067,
+        "std": 2124.982,
+        "ci95_half": 5279.1741
+      },
+      "e2e_non_overlap_throughput_img_per_h": {
+        "n": 3,
+        "mean": 66626.2833,
+        "std": 2030.4306,
+        "ci95_half": 5044.2763
+      },
+      "mean_ms": {
+        "n": 3,
+        "mean": 426.3127,
+        "std": 13.2829,
+        "ci95_half": 32.9992
+      },
+      "e2e_with_sched_ms_mean": {
+        "n": 3,
+        "mean": 432.527,
+        "std": 13.0639,
+        "ci95_half": 32.4552
+      },
+      "sched_ms_per_wave_mean": {
+        "n": 3,
+        "mean": 4.5616,
+        "std": 0.3688,
+        "ci95_half": 0.9161
+      },
+      "p95_ms": {
+        "n": 3,
+        "mean": 670.323,
+        "std": 53.7076,
+        "ci95_half": 133.4279
+      },
+      "p99_ms": {
+        "n": 3,
+        "mean": 968.4413,
+        "std": 2.343,
+        "ci95_half": 5.8208
+      },
+      "est_idle_ms": {
+        "n": 3,
+        "mean": 32.9477,
+        "std": 15.3558,
+        "ci95_half": 38.1491
+      },
+      "violating_waves_from_step1": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "peak_mid_drift_after_w22": {
+        "n": 3,
+        "mean": 0.0227,
+        "std": 0.006,
+        "ci95_half": 0.0148
+      },
+      "measured_window_max_drift": {
+        "n": 3,
+        "mean": 0.0048,
+        "std": 0.0018,
+        "ci95_half": 0.0045
+      },
+      "max_sample_delay_waves": {
+        "n": 3,
+        "mean": 110.6667,
+        "std": 34.5881,
+        "ci95_half": 85.9284
+      },
+      "mean_sample_delay_waves": {
+        "n": 3,
+        "mean": 3.1143,
+        "std": 0.5166,
+        "ci95_half": 1.2835
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 518.6467,
+        "std": 13.1113,
+        "ci95_half": 32.5728
+      }
+    },
+    "stream_sb_exact_k4_rt0": {
+      "throughput_img_per_h": {
+        "n": 3,
+        "mean": 55834.6833,
+        "std": 1788.8377,
+        "ci95_half": 4444.0778
+      },
+      "e2e_non_overlap_throughput_img_per_h": {
+        "n": 3,
+        "mean": 55122.46,
+        "std": 1703.2021,
+        "ci95_half": 4231.3301
+      },
+      "mean_ms": {
+        "n": 3,
+        "mean": 516.1567,
+        "std": 16.3072,
+        "ci95_half": 40.5126
+      },
+      "e2e_with_sched_ms_mean": {
+        "n": 3,
+        "mean": 522.801,
+        "std": 15.933,
+        "ci95_half": 39.5831
+      },
+      "sched_ms_per_wave_mean": {
+        "n": 3,
+        "mean": 4.2953,
+        "std": 0.3082,
+        "ci95_half": 0.7656
+      },
+      "p95_ms": {
+        "n": 3,
+        "mean": 699.114,
+        "std": 3.0147,
+        "ci95_half": 7.4896
+      },
+      "p99_ms": {
+        "n": 3,
+        "mean": 968.6787,
+        "std": 1.7379,
+        "ci95_half": 4.3176
+      },
+      "est_idle_ms": {
+        "n": 3,
+        "mean": 153.9753,
+        "std": 20.7909,
+        "ci95_half": 51.6516
+      },
+      "violating_waves_from_step1": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "peak_mid_drift_after_w22": {
+        "n": 3,
+        "mean": 0.0251,
+        "std": 0.0011,
+        "ci95_half": 0.0026
+      },
+      "measured_window_max_drift": {
+        "n": 3,
+        "mean": 0.0049,
+        "std": 0.001,
+        "ci95_half": 0.0026
+      },
+      "max_sample_delay_waves": {
+        "n": 3,
+        "mean": 198.6667,
+        "std": 94.6854,
+        "ci95_half": 235.2307
+      },
+      "mean_sample_delay_waves": {
+        "n": 3,
+        "mean": 3.177,
+        "std": 0.5422,
+        "ci95_half": 1.347
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 621.7667,
+        "std": 16.1822,
+        "ci95_half": 40.2021
+      }
+    },
+    "stream_costsort_anchor_guard": {
+      "throughput_img_per_h": {
+        "n": 3,
+        "mean": 68275.05,
+        "std": 2928.7987,
+        "ci95_half": 7276.1265
+      },
+      "e2e_non_overlap_throughput_img_per_h": {
+        "n": 3,
+        "mean": 67943.2,
+        "std": 2911.1243,
+        "ci95_half": 7232.2173
+      },
+      "mean_ms": {
+        "n": 3,
+        "mean": 422.349,
+        "std": 18.389,
+        "ci95_half": 45.6844
+      },
+      "e2e_with_sched_ms_mean": {
+        "n": 3,
+        "mean": 424.41,
+        "std": 18.4375,
+        "ci95_half": 45.8049
+      },
+      "sched_ms_per_wave_mean": {
+        "n": 3,
+        "mean": 0.2473,
+        "std": 0.0076,
+        "ci95_half": 0.0188
+      },
+      "p95_ms": {
+        "n": 3,
+        "mean": 658.6677,
+        "std": 63.0106,
+        "ci95_half": 156.5395
+      },
+      "p99_ms": {
+        "n": 3,
+        "mean": 970.8937,
+        "std": 0.6195,
+        "ci95_half": 1.5391
+      },
+      "est_idle_ms": {
+        "n": 3,
+        "mean": 30.2607,
+        "std": 26.1361,
+        "ci95_half": 64.9309
+      },
+      "violating_waves_from_step1": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "peak_mid_drift_after_w22": {
+        "n": 3,
+        "mean": 0.0272,
+        "std": 0.0033,
+        "ci95_half": 0.0081
+      },
+      "measured_window_max_drift": {
+        "n": 3,
+        "mean": 0.0049,
+        "std": 0.0017,
+        "ci95_half": 0.0041
+      },
+      "max_sample_delay_waves": {
+        "n": 3,
+        "mean": 216.0,
+        "std": 36.0971,
+        "ci95_half": 89.6774
+      },
+      "mean_sample_delay_waves": {
+        "n": 3,
+        "mean": 3.6583,
+        "std": 0.5961,
+        "ci95_half": 1.481
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 509.6467,
+        "std": 19.5487,
+        "ci95_half": 48.5655
+      }
+    },
+    "stream_sb_exact_k1_rt1_d16": {
+      "throughput_img_per_h": {
+        "n": 3,
+        "mean": 68157.3867,
+        "std": 1730.1352,
+        "ci95_half": 4298.241
+      },
+      "e2e_non_overlap_throughput_img_per_h": {
+        "n": 3,
+        "mean": 67605.3533,
+        "std": 1630.1943,
+        "ci95_half": 4049.9539
+      },
+      "mean_ms": {
+        "n": 3,
+        "mean": 422.7327,
+        "std": 10.7018,
+        "ci95_half": 26.5869
+      },
+      "e2e_with_sched_ms_mean": {
+        "n": 3,
+        "mean": 426.166,
+        "std": 10.2441,
+        "ci95_half": 25.4498
+      },
+      "sched_ms_per_wave_mean": {
+        "n": 3,
+        "mean": 1.1963,
+        "std": 0.0555,
+        "ci95_half": 0.1379
+      },
+      "p95_ms": {
+        "n": 3,
+        "mean": 637.3313,
+        "std": 50.582,
+        "ci95_half": 125.6629
+      },
+      "p99_ms": {
+        "n": 3,
+        "mean": 970.996,
+        "std": 0.0927,
+        "ci95_half": 0.2303
+      },
+      "est_idle_ms": {
+        "n": 3,
+        "mean": 29.5927,
+        "std": 12.659,
+        "ci95_half": 31.4493
+      },
+      "violating_waves_from_step1": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "peak_mid_drift_after_w22": {
+        "n": 3,
+        "mean": 0.0339,
+        "std": 0.0028,
+        "ci95_half": 0.007
+      },
+      "measured_window_max_drift": {
+        "n": 3,
+        "mean": 0.0049,
+        "std": 0.0023,
+        "ci95_half": 0.0058
+      },
+      "max_sample_delay_waves": {
+        "n": 3,
+        "mean": 16.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "mean_sample_delay_waves": {
+        "n": 3,
+        "mean": 2.4263,
+        "std": 0.4203,
+        "ci95_half": 1.0442
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 511.47,
+        "std": 11.0705,
+        "ci95_half": 27.5028
+      }
+    },
+    "stream_costsort_anchor_guard_d16": {
+      "throughput_img_per_h": {
+        "n": 3,
+        "mean": 69031.6667,
+        "std": 2008.3318,
+        "ci95_half": 4989.3755
+      },
+      "e2e_non_overlap_throughput_img_per_h": {
+        "n": 3,
+        "mean": 68722.3733,
+        "std": 2000.2564,
+        "ci95_half": 4969.3134
+      },
+      "mean_ms": {
+        "n": 3,
+        "mean": 417.4383,
+        "std": 12.3036,
+        "ci95_half": 30.5664
+      },
+      "e2e_with_sched_ms_mean": {
+        "n": 3,
+        "mean": 419.3173,
+        "std": 12.3638,
+        "ci95_half": 30.7158
+      },
+      "sched_ms_per_wave_mean": {
+        "n": 3,
+        "mean": 0.2671,
+        "std": 0.0021,
+        "ci95_half": 0.0052
+      },
+      "p95_ms": {
+        "n": 3,
+        "mean": 629.994,
+        "std": 55.6729,
+        "ci95_half": 138.3104
+      },
+      "p99_ms": {
+        "n": 3,
+        "mean": 970.8243,
+        "std": 0.445,
+        "ci95_half": 1.1055
+      },
+      "est_idle_ms": {
+        "n": 3,
+        "mean": 23.337,
+        "std": 18.0696,
+        "ci95_half": 44.891
+      },
+      "violating_waves_from_step1": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "peak_mid_drift_after_w22": {
+        "n": 3,
+        "mean": 0.0267,
+        "std": 0.006,
+        "ci95_half": 0.0149
+      },
+      "measured_window_max_drift": {
+        "n": 3,
+        "mean": 0.005,
+        "std": 0.0016,
+        "ci95_half": 0.0039
+      },
+      "max_sample_delay_waves": {
+        "n": 3,
+        "mean": 16.0,
+        "std": 0.0,
+        "ci95_half": 0.0
+      },
+      "mean_sample_delay_waves": {
+        "n": 3,
+        "mean": 2.8663,
+        "std": 0.7694,
+        "ci95_half": 1.9115
+      },
+      "wall_seconds": {
+        "n": 3,
+        "mean": 505.0133,
+        "std": 13.1943,
+        "ci95_half": 32.7791
+      }
+    }
+  },
+  "paired_differences": {
+    "k1_rt1_minus_tokensort_guard": {
+      "device_thpt": {
+        "n": 3,
+        "mean": 21971.3433,
+        "std": 1806.491,
+        "ci95_half": 4487.9346
+      },
+      "e2e_non_overlap_thpt": {
+        "n": 3,
+        "mean": 21638.15,
+        "std": 1718.6469,
+        "ci95_half": 4269.7001
+      }
+    },
+    "k1_rt1_minus_costsort_guard": {
+      "device_thpt": {
+        "n": 3,
+        "mean": 21962.8567,
+        "std": 1846.5769,
+        "ci95_half": 4587.5216
+      },
+      "e2e_non_overlap_thpt": {
+        "n": 3,
+        "mean": 21648.5633,
+        "std": 1784.5296,
+        "ci95_half": 4433.375
+      }
+    },
+    "k1_rt1_minus_costsort_anchor_guard": {
+      "device_thpt": {
+        "n": 3,
+        "mean": 1511.3833,
+        "std": 3844.9247,
+        "ci95_half": 9552.0934
+      },
+      "e2e_non_overlap_thpt": {
+        "n": 3,
+        "mean": 1277.9,
+        "std": 3760.8873,
+        "ci95_half": 9343.316
+      }
+    },
+    "k1_rt1_minus_k1_rt0": {
+      "device_thpt": {
+        "n": 3,
+        "mean": 8694.4667,
+        "std": 2355.7463,
+        "ci95_half": 5852.4705
+      },
+      "e2e_non_overlap_thpt": {
+        "n": 3,
+        "mean": 8541.9033,
+        "std": 2357.1913,
+        "ci95_half": 5856.0604
+      }
+    },
+    "k4_rt1_minus_k1_rt1": {
+      "device_thpt": {
+        "n": 3,
+        "mean": -2186.2267,
+        "std": 1514.4164,
+        "ci95_half": 3762.3226
+      },
+      "e2e_non_overlap_thpt": {
+        "n": 3,
+        "mean": -2594.8167,
+        "std": 1476.6508,
+        "ci95_half": 3668.5001
+      }
+    },
+    "k4_rt1_minus_k4_rt0": {
+      "device_thpt": {
+        "n": 3,
+        "mean": 11765.5233,
+        "std": 403.988,
+        "ci95_half": 1003.6428
+      },
+      "e2e_non_overlap_thpt": {
+        "n": 3,
+        "mean": 11503.8233,
+        "std": 391.9067,
+        "ci95_half": 973.6288
+      }
+    },
+    "d16_k1_rt1_minus_anchor_guard": {
+      "device_thpt": {
+        "n": 3,
+        "mean": -874.28,
+        "std": 3518.9927,
+        "ci95_half": 8742.3681
+      },
+      "e2e_non_overlap_thpt": {
+        "n": 3,
+        "mean": -1117.02,
+        "std": 3425.5567,
+        "ci95_half": 8510.2415
+      }
+    }
+  },
+  "per_run": {
+    "stream_sb_exact_k1_rt1": [
+      {
+        "policy": "stream_sb_exact_k1_rt1",
+        "seed": 2027,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 1.2909,
+        "sched_ms_per_wave_p95": 1.5645,
+        "max_sample_delay_waves": 148,
+        "mean_sample_delay_waves": 3.16,
+        "p95_sample_delay_waves": 7.0,
+        "p99_sample_delay_waves": 33.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 70965.0,
+        "e2e_non_overlap_throughput_img_per_h": 70359.81,
+        "mean_ms": 405.834,
+        "batch_prep_ms_mean": 0.598,
+        "e2e_no_sched_ms_mean": 408.034,
+        "e2e_with_sched_ms_mean": 409.325,
+        "p95_ms": 608.373,
+        "p99_ms": 971.294,
+        "est_idle_ms": 9.574,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.032256,
+        "measured_window_max_drift": 0.003798,
+        "measured_window_kl": 0.00087327,
+        "mean_loss": 0.114328,
+        "wall_seconds": 492.33
+      },
+      {
+        "policy": "stream_sb_exact_k1_rt1",
+        "seed": 2028,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 1.165,
+        "sched_ms_per_wave_p95": 1.5571,
+        "max_sample_delay_waves": 159,
+        "mean_sample_delay_waves": 3.67,
+        "p95_sample_delay_waves": 15.0,
+        "p99_sample_delay_waves": 102.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 67688.62,
+        "e2e_non_overlap_throughput_img_per_h": 67225.59,
+        "mean_ms": 425.478,
+        "batch_prep_ms_mean": 0.6,
+        "e2e_no_sched_ms_mean": 427.243,
+        "e2e_with_sched_ms_mean": 428.408,
+        "p95_ms": 695.279,
+        "p99_ms": 971.636,
+        "est_idle_ms": 31.655,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.032256,
+        "measured_window_max_drift": 0.007327,
+        "measured_window_kl": 0.00144623,
+        "mean_loss": 0.113763,
+        "wall_seconds": 511.94
+      },
+      {
+        "policy": "stream_sb_exact_k1_rt1",
+        "seed": 2029,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 1.3071,
+        "sched_ms_per_wave_p95": 1.5921,
+        "max_sample_delay_waves": 150,
+        "mean_sample_delay_waves": 2.843,
+        "p95_sample_delay_waves": 17.0,
+        "p99_sample_delay_waves": 36.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 70705.68,
+        "e2e_non_overlap_throughput_img_per_h": 70077.9,
+        "mean_ms": 407.322,
+        "batch_prep_ms_mean": 0.595,
+        "e2e_no_sched_ms_mean": 409.664,
+        "e2e_with_sched_ms_mean": 410.971,
+        "p95_ms": 607.134,
+        "p99_ms": 972.666,
+        "est_idle_ms": 7.881,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.034401,
+        "measured_window_max_drift": 0.003526,
+        "measured_window_kl": 0.00061558,
+        "mean_loss": 0.118069,
+        "wall_seconds": 493.6
+      }
+    ],
+    "stream_tokensort_guard": [
+      {
+        "policy": "stream_tokensort_guard",
+        "seed": 2027,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2161,
+        "sched_ms_per_wave_p95": 0.2291,
+        "max_sample_delay_waves": 48,
+        "mean_sample_delay_waves": 4.931,
+        "p95_sample_delay_waves": 9.0,
+        "p99_sample_delay_waves": 10.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 47925.59,
+        "e2e_non_overlap_throughput_img_per_h": 47690.6,
+        "mean_ms": 600.932,
+        "batch_prep_ms_mean": 0.625,
+        "e2e_no_sched_ms_mean": 603.676,
+        "e2e_with_sched_ms_mean": 603.893,
+        "p95_ms": 966.017,
+        "p99_ms": 969.602,
+        "est_idle_ms": 260.503,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.039997,
+        "measured_window_max_drift": 0.006048,
+        "measured_window_kl": 0.00095545,
+        "mean_loss": 0.114548,
+        "wall_seconds": 728.19
+      },
+      {
+        "policy": "stream_tokensort_guard",
+        "seed": 2028,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2176,
+        "sched_ms_per_wave_p95": 0.2303,
+        "max_sample_delay_waves": 61,
+        "mean_sample_delay_waves": 5.002,
+        "p95_sample_delay_waves": 10.0,
+        "p99_sample_delay_waves": 11.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 47803.03,
+        "e2e_non_overlap_throughput_img_per_h": 47571.45,
+        "mean_ms": 602.472,
+        "batch_prep_ms_mean": 0.596,
+        "e2e_no_sched_ms_mean": 605.188,
+        "e2e_with_sched_ms_mean": 605.405,
+        "p95_ms": 965.42,
+        "p99_ms": 968.147,
+        "est_idle_ms": 260.486,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.039997,
+        "measured_window_max_drift": 0.005099,
+        "measured_window_kl": 0.00126897,
+        "mean_loss": 0.1177,
+        "wall_seconds": 731.35
+      },
+      {
+        "policy": "stream_tokensort_guard",
+        "seed": 2029,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2237,
+        "sched_ms_per_wave_p95": 0.2379,
+        "max_sample_delay_waves": 125,
+        "mean_sample_delay_waves": 4.854,
+        "p95_sample_delay_waves": 10.0,
+        "p99_sample_delay_waves": 11.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 47716.65,
+        "e2e_non_overlap_throughput_img_per_h": 47486.8,
+        "mean_ms": 603.563,
+        "batch_prep_ms_mean": 0.619,
+        "e2e_no_sched_ms_mean": 606.261,
+        "e2e_with_sched_ms_mean": 606.484,
+        "p95_ms": 966.575,
+        "p99_ms": 968.661,
+        "est_idle_ms": 261.892,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.039997,
+        "measured_window_max_drift": 0.005173,
+        "measured_window_kl": 0.00047223,
+        "mean_loss": 0.112973,
+        "wall_seconds": 733.05
+      }
+    ],
+    "stream_costsort_guard": [
+      {
+        "policy": "stream_costsort_guard",
+        "seed": 2027,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.216,
+        "sched_ms_per_wave_p95": 0.2265,
+        "max_sample_delay_waves": 48,
+        "mean_sample_delay_waves": 4.931,
+        "p95_sample_delay_waves": 9.0,
+        "p99_sample_delay_waves": 10.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 47915.18,
+        "e2e_non_overlap_throughput_img_per_h": 47615.33,
+        "mean_ms": 601.062,
+        "batch_prep_ms_mean": 0.621,
+        "e2e_no_sched_ms_mean": 604.631,
+        "e2e_with_sched_ms_mean": 604.847,
+        "p95_ms": 965.568,
+        "p99_ms": 967.801,
+        "est_idle_ms": 261.679,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.039997,
+        "measured_window_max_drift": 0.006048,
+        "measured_window_kl": 0.00095545,
+        "mean_loss": 0.118586,
+        "wall_seconds": 728.2
+      },
+      {
+        "policy": "stream_costsort_guard",
+        "seed": 2028,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2169,
+        "sched_ms_per_wave_p95": 0.2299,
+        "max_sample_delay_waves": 61,
+        "mean_sample_delay_waves": 5.003,
+        "p95_sample_delay_waves": 10.0,
+        "p99_sample_delay_waves": 11.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 47857.87,
+        "e2e_non_overlap_throughput_img_per_h": 47636.2,
+        "mean_ms": 601.782,
+        "batch_prep_ms_mean": 0.609,
+        "e2e_no_sched_ms_mean": 604.365,
+        "e2e_with_sched_ms_mean": 604.582,
+        "p95_ms": 965.936,
+        "p99_ms": 968.506,
+        "est_idle_ms": 259.521,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.039997,
+        "measured_window_max_drift": 0.005099,
+        "measured_window_kl": 0.00126897,
+        "mean_loss": 0.117288,
+        "wall_seconds": 730.52
+      },
+      {
+        "policy": "stream_costsort_guard",
+        "seed": 2029,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2178,
+        "sched_ms_per_wave_p95": 0.2301,
+        "max_sample_delay_waves": 125,
+        "mean_sample_delay_waves": 4.851,
+        "p95_sample_delay_waves": 10.0,
+        "p99_sample_delay_waves": 11.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 47697.68,
+        "e2e_non_overlap_throughput_img_per_h": 47466.08,
+        "mean_ms": 603.803,
+        "batch_prep_ms_mean": 0.632,
+        "e2e_no_sched_ms_mean": 606.531,
+        "e2e_with_sched_ms_mean": 606.749,
+        "p95_ms": 966.134,
+        "p99_ms": 968.566,
+        "est_idle_ms": 262.616,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.039997,
+        "measured_window_max_drift": 0.005173,
+        "measured_window_kl": 0.00047223,
+        "mean_loss": 0.116373,
+        "wall_seconds": 732.69
+      }
+    ],
+    "stream_sb_exact_k1_rt0": [
+      {
+        "policy": "stream_sb_exact_k1_rt0",
+        "seed": 2027,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 1.1824,
+        "sched_ms_per_wave_p95": 1.5501,
+        "max_sample_delay_waves": 319,
+        "mean_sample_delay_waves": 3.587,
+        "p95_sample_delay_waves": 6.0,
+        "p99_sample_delay_waves": 73.01,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 59846.01,
+        "e2e_non_overlap_throughput_img_per_h": 59454.95,
+        "mean_ms": 481.235,
+        "batch_prep_ms_mean": 0.604,
+        "e2e_no_sched_ms_mean": 483.218,
+        "e2e_with_sched_ms_mean": 484.4,
+        "p95_ms": 610.292,
+        "p99_ms": 970.712,
+        "est_idle_ms": 109.876,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.037824,
+        "measured_window_max_drift": 0.004048,
+        "measured_window_kl": 0.00095322,
+        "mean_loss": 0.114388,
+        "wall_seconds": 586.11
+      },
+      {
+        "policy": "stream_sb_exact_k1_rt0",
+        "seed": 2028,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 1.1303,
+        "sched_ms_per_wave_p95": 1.52,
+        "max_sample_delay_waves": 408,
+        "mean_sample_delay_waves": 4.2,
+        "p95_sample_delay_waves": 15.0,
+        "p99_sample_delay_waves": 107.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 59138.33,
+        "e2e_non_overlap_throughput_img_per_h": 58695.26,
+        "mean_ms": 486.994,
+        "batch_prep_ms_mean": 0.603,
+        "e2e_no_sched_ms_mean": 489.54,
+        "e2e_with_sched_ms_mean": 490.67,
+        "p95_ms": 695.662,
+        "p99_ms": 971.42,
+        "est_idle_ms": 112.177,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.033097,
+        "measured_window_max_drift": 0.007702,
+        "measured_window_kl": 0.00176192,
+        "mean_loss": 0.115511,
+        "wall_seconds": 585.67
+      },
+      {
+        "policy": "stream_sb_exact_k1_rt0",
+        "seed": 2029,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 1.123,
+        "sched_ms_per_wave_p95": 1.5162,
+        "max_sample_delay_waves": 400,
+        "mean_sample_delay_waves": 3.764,
+        "p95_sample_delay_waves": 13.0,
+        "p99_sample_delay_waves": 87.01,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 64291.56,
+        "e2e_non_overlap_throughput_img_per_h": 63887.38,
+        "mean_ms": 447.959,
+        "batch_prep_ms_mean": 0.572,
+        "e2e_no_sched_ms_mean": 449.67,
+        "e2e_with_sched_ms_mean": 450.793,
+        "p95_ms": 693.083,
+        "p99_ms": 971.349,
+        "est_idle_ms": 62.896,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.037824,
+        "measured_window_max_drift": 0.004327,
+        "measured_window_kl": 0.00075964,
+        "mean_loss": 0.115595,
+        "wall_seconds": 542.35
+      }
+    ],
+    "stream_sb_exact_k4_rt1": [
+      {
+        "policy": "stream_sb_exact_k4_rt1",
+        "seed": 2027,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 4.6031,
+        "sched_ms_per_wave_p95": 6.262,
+        "max_sample_delay_waves": 118,
+        "mean_sample_delay_waves": 3.223,
+        "p95_sample_delay_waves": 8.0,
+        "p99_sample_delay_waves": 19.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 67164.71,
+        "e2e_non_overlap_throughput_img_per_h": 66191.61,
+        "mean_ms": 428.797,
+        "batch_prep_ms_mean": 0.577,
+        "e2e_no_sched_ms_mean": 430.497,
+        "e2e_with_sched_ms_mean": 435.1,
+        "p95_ms": 701.667,
+        "p99_ms": 966.773,
+        "est_idle_ms": 37.298,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.019548,
+        "measured_window_max_drift": 0.004173,
+        "measured_window_kl": 0.00094027,
+        "mean_loss": 0.115958,
+        "wall_seconds": 521.82
+      },
+      {
+        "policy": "stream_sb_exact_k4_rt1",
+        "seed": 2028,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 4.1738,
+        "sched_ms_per_wave_p95": 5.9891,
+        "max_sample_delay_waves": 141,
+        "mean_sample_delay_waves": 3.568,
+        "p95_sample_delay_waves": 13.0,
+        "p99_sample_delay_waves": 96.01,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 65726.71,
+        "e2e_non_overlap_throughput_img_per_h": 64848.39,
+        "mean_ms": 438.178,
+        "batch_prep_ms_mean": 0.58,
+        "e2e_no_sched_ms_mean": 439.939,
+        "e2e_with_sched_ms_mean": 444.113,
+        "p95_ms": 700.994,
+        "p99_ms": 967.431,
+        "est_idle_ms": 45.659,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.018896,
+        "measured_window_max_drift": 0.006827,
+        "measured_window_kl": 0.00138205,
+        "mean_loss": 0.118398,
+        "wall_seconds": 529.88
+      },
+      {
+        "policy": "stream_sb_exact_k4_rt1",
+        "seed": 2029,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 4.9078,
+        "sched_ms_per_wave_p95": 6.3284,
+        "max_sample_delay_waves": 73,
+        "mean_sample_delay_waves": 2.552,
+        "p95_sample_delay_waves": 16.0,
+        "p99_sample_delay_waves": 27.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 69909.2,
+        "e2e_non_overlap_throughput_img_per_h": 68838.85,
+        "mean_ms": 411.963,
+        "batch_prep_ms_mean": 0.574,
+        "e2e_no_sched_ms_mean": 413.461,
+        "e2e_with_sched_ms_mean": 418.368,
+        "p95_ms": 608.308,
+        "p99_ms": 971.12,
+        "est_idle_ms": 15.886,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.029548,
+        "measured_window_max_drift": 0.003401,
+        "measured_window_kl": 0.00048657,
+        "mean_loss": 0.115051,
+        "wall_seconds": 504.24
+      }
+    ],
+    "stream_sb_exact_k4_rt0": [
+      {
+        "policy": "stream_sb_exact_k4_rt0",
+        "seed": 2027,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 4.455,
+        "sched_ms_per_wave_p95": 6.146,
+        "max_sample_delay_waves": 308,
+        "mean_sample_delay_waves": 3.521,
+        "p95_sample_delay_waves": 7.0,
+        "p99_sample_delay_waves": 19.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 55237.25,
+        "e2e_non_overlap_throughput_img_per_h": 54536.54,
+        "mean_ms": 521.387,
+        "batch_prep_ms_mean": 0.607,
+        "e2e_no_sched_ms_mean": 523.631,
+        "e2e_with_sched_ms_mean": 528.086,
+        "p95_ms": 701.311,
+        "p99_ms": 968.311,
+        "est_idle_ms": 162.379,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.025035,
+        "measured_window_max_drift": 0.005173,
+        "measured_window_kl": 0.00094921,
+        "mean_loss": 0.119405,
+        "wall_seconds": 629.31
+      },
+      {
+        "policy": "stream_sb_exact_k4_rt0",
+        "seed": 2028,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 3.9401,
+        "sched_ms_per_wave_p95": 6.1033,
+        "max_sample_delay_waves": 144,
+        "mean_sample_delay_waves": 3.458,
+        "p95_sample_delay_waves": 12.0,
+        "p99_sample_delay_waves": 84.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 54421.02,
+        "e2e_non_overlap_throughput_img_per_h": 53789.56,
+        "mean_ms": 529.207,
+        "batch_prep_ms_mean": 0.6,
+        "e2e_no_sched_ms_mean": 531.48,
+        "e2e_with_sched_ms_mean": 535.42,
+        "p95_ms": 700.354,
+        "p99_ms": 967.154,
+        "est_idle_ms": 169.249,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.026193,
+        "measured_window_max_drift": 0.005827,
+        "measured_window_kl": 0.00131966,
+        "mean_loss": 0.116616,
+        "wall_seconds": 632.8
+      },
+      {
+        "policy": "stream_sb_exact_k4_rt0",
+        "seed": 2029,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 4.4909,
+        "sched_ms_per_wave_p95": 6.1822,
+        "max_sample_delay_waves": 144,
+        "mean_sample_delay_waves": 2.552,
+        "p95_sample_delay_waves": 15.0,
+        "p99_sample_delay_waves": 27.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 57845.78,
+        "e2e_non_overlap_throughput_img_per_h": 57041.28,
+        "mean_ms": 497.876,
+        "batch_prep_ms_mean": 0.6,
+        "e2e_no_sched_ms_mean": 500.407,
+        "e2e_with_sched_ms_mean": 504.897,
+        "p95_ms": 695.677,
+        "p99_ms": 970.571,
+        "est_idle_ms": 130.298,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.024088,
+        "measured_window_max_drift": 0.003776,
+        "measured_window_kl": 0.00048431,
+        "mean_loss": 0.115535,
+        "wall_seconds": 603.19
+      }
+    ],
+    "stream_costsort_anchor_guard": [
+      {
+        "policy": "stream_costsort_anchor_guard",
+        "seed": 2027,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2398,
+        "sched_ms_per_wave_p95": 0.2603,
+        "max_sample_delay_waves": 189,
+        "mean_sample_delay_waves": 4.047,
+        "p95_sample_delay_waves": 8.0,
+        "p99_sample_delay_waves": 26.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 65065.61,
+        "e2e_non_overlap_throughput_img_per_h": 64771.93,
+        "mean_ms": 442.63,
+        "batch_prep_ms_mean": 0.594,
+        "e2e_no_sched_ms_mean": 444.397,
+        "e2e_with_sched_ms_mean": 444.637,
+        "p95_ms": 693.394,
+        "p99_ms": 971.208,
+        "est_idle_ms": 59.76,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.029548,
+        "measured_window_max_drift": 0.004673,
+        "measured_window_kl": 0.00097121,
+        "mean_loss": 0.111906,
+        "wall_seconds": 531.43
+      },
+      {
+        "policy": "stream_costsort_anchor_guard",
+        "seed": 2028,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2471,
+        "sched_ms_per_wave_p95": 0.2609,
+        "max_sample_delay_waves": 257,
+        "mean_sample_delay_waves": 3.956,
+        "p95_sample_delay_waves": 9.0,
+        "p99_sample_delay_waves": 110.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 68956.47,
+        "e2e_non_overlap_throughput_img_per_h": 68563.47,
+        "mean_ms": 417.655,
+        "batch_prep_ms_mean": 0.583,
+        "e2e_no_sched_ms_mean": 419.802,
+        "e2e_with_sched_ms_mean": 420.049,
+        "p95_ms": 696.675,
+        "p99_ms": 970.18,
+        "est_idle_ms": 21.028,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.028559,
+        "measured_window_max_drift": 0.006702,
+        "measured_window_kl": 0.00137924,
+        "mean_loss": 0.115394,
+        "wall_seconds": 503.88
+      },
+      {
+        "policy": "stream_costsort_anchor_guard",
+        "seed": 2029,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": null,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2549,
+        "sched_ms_per_wave_p95": 0.2691,
+        "max_sample_delay_waves": 202,
+        "mean_sample_delay_waves": 2.972,
+        "p95_sample_delay_waves": 13.0,
+        "p99_sample_delay_waves": 47.02,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 70803.07,
+        "e2e_non_overlap_throughput_img_per_h": 70494.2,
+        "mean_ms": 406.762,
+        "batch_prep_ms_mean": 0.583,
+        "e2e_no_sched_ms_mean": 408.289,
+        "e2e_with_sched_ms_mean": 408.544,
+        "p95_ms": 585.934,
+        "p99_ms": 971.293,
+        "est_idle_ms": 9.994,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.023438,
+        "measured_window_max_drift": 0.003401,
+        "measured_window_kl": 0.00047183,
+        "mean_loss": 0.114426,
+        "wall_seconds": 493.63
+      }
+    ],
+    "stream_sb_exact_k1_rt1_d16": [
+      {
+        "policy": "stream_sb_exact_k1_rt1_d16",
+        "seed": 2027,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": 16,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 1.2598,
+        "sched_ms_per_wave_p95": 1.602,
+        "max_sample_delay_waves": 16,
+        "mean_sample_delay_waves": 2.911,
+        "p95_sample_delay_waves": 7.0,
+        "p99_sample_delay_waves": 16.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 69952.04,
+        "e2e_non_overlap_throughput_img_per_h": 69307.83,
+        "mean_ms": 411.711,
+        "batch_prep_ms_mean": 0.578,
+        "e2e_no_sched_ms_mean": 414.278,
+        "e2e_with_sched_ms_mean": 415.537,
+        "p95_ms": 608.882,
+        "p99_ms": 971.026,
+        "est_idle_ms": 16.947,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.032256,
+        "measured_window_max_drift": 0.003548,
+        "measured_window_kl": 0.00089183,
+        "mean_loss": 0.115569,
+        "wall_seconds": 499.06
+      },
+      {
+        "policy": "stream_sb_exact_k1_rt1_d16",
+        "seed": 2028,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": 16,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 1.172,
+        "sched_ms_per_wave_p95": 1.5811,
+        "max_sample_delay_waves": 16,
+        "mean_sample_delay_waves": 2.206,
+        "p95_sample_delay_waves": 16.0,
+        "p99_sample_delay_waves": 16.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 66499.94,
+        "e2e_non_overlap_throughput_img_per_h": 66058.62,
+        "mean_ms": 433.083,
+        "batch_prep_ms_mean": 0.587,
+        "e2e_no_sched_ms_mean": 434.804,
+        "e2e_with_sched_ms_mean": 435.976,
+        "p95_ms": 695.732,
+        "p99_ms": 970.892,
+        "est_idle_ms": 42.265,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.032256,
+        "measured_window_max_drift": 0.007577,
+        "measured_window_kl": 0.00145304,
+        "mean_loss": 0.118706,
+        "wall_seconds": 520.33
+      },
+      {
+        "policy": "stream_sb_exact_k1_rt1_d16",
+        "seed": 2029,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": 16,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 1.1571,
+        "sched_ms_per_wave_p95": 1.5696,
+        "max_sample_delay_waves": 16,
+        "mean_sample_delay_waves": 2.162,
+        "p95_sample_delay_waves": 15.0,
+        "p99_sample_delay_waves": 16.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 68020.18,
+        "e2e_non_overlap_throughput_img_per_h": 67449.61,
+        "mean_ms": 423.404,
+        "batch_prep_ms_mean": 0.579,
+        "e2e_no_sched_ms_mean": 425.828,
+        "e2e_with_sched_ms_mean": 426.985,
+        "p95_ms": 607.38,
+        "p99_ms": 971.07,
+        "est_idle_ms": 29.566,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.037129,
+        "measured_window_max_drift": 0.003526,
+        "measured_window_kl": 0.00040256,
+        "mean_loss": 0.116139,
+        "wall_seconds": 515.02
+      }
+    ],
+    "stream_costsort_anchor_guard_d16": [
+      {
+        "policy": "stream_costsort_anchor_guard_d16",
+        "seed": 2027,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": 16,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2673,
+        "sched_ms_per_wave_p95": 0.2971,
+        "max_sample_delay_waves": 16,
+        "mean_sample_delay_waves": 3.73,
+        "p95_sample_delay_waves": 8.0,
+        "p99_sample_delay_waves": 10.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 66776.84,
+        "e2e_non_overlap_throughput_img_per_h": 66477.81,
+        "mean_ms": 431.287,
+        "batch_prep_ms_mean": 0.582,
+        "e2e_no_sched_ms_mean": 432.96,
+        "e2e_with_sched_ms_mean": 433.227,
+        "p95_ms": 692.931,
+        "p99_ms": 971.179,
+        "est_idle_ms": 43.978,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.029548,
+        "measured_window_max_drift": 0.004548,
+        "measured_window_kl": 0.0009551,
+        "mean_loss": 0.115968,
+        "wall_seconds": 519.93
+      },
+      {
+        "policy": "stream_costsort_anchor_guard_d16",
+        "seed": 2028,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": 16,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2649,
+        "sched_ms_per_wave_p95": 0.2851,
+        "max_sample_delay_waves": 16,
+        "mean_sample_delay_waves": 2.615,
+        "p95_sample_delay_waves": 12.0,
+        "p99_sample_delay_waves": 16.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 69689.81,
+        "e2e_non_overlap_throughput_img_per_h": 69372.98,
+        "mean_ms": 413.26,
+        "batch_prep_ms_mean": 0.582,
+        "e2e_no_sched_ms_mean": 414.882,
+        "e2e_with_sched_ms_mean": 415.147,
+        "p95_ms": 609.869,
+        "p99_ms": 970.969,
+        "est_idle_ms": 15.657,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.019874,
+        "measured_window_max_drift": 0.006702,
+        "measured_window_kl": 0.00142439,
+        "mean_loss": 0.115856,
+        "wall_seconds": 500.24
+      },
+      {
+        "policy": "stream_costsort_anchor_guard_d16",
+        "seed": 2029,
+        "mode": "fixed_stream",
+        "window_size": 128,
+        "max_delay_cap_waves": 16,
+        "completed_samples": 9600,
+        "exact_1to1_id_coverage": true,
+        "sched_ms_per_wave_mean": 0.2691,
+        "sched_ms_per_wave_p95": 0.2868,
+        "max_sample_delay_waves": 16,
+        "mean_sample_delay_waves": 2.254,
+        "p95_sample_delay_waves": 11.0,
+        "p99_sample_delay_waves": 16.0,
+        "infeasible_reasons": {
+          "wave1_integer_quantization": 1
+        },
+        "violation_details": [
+          {
+            "wave": 1,
+            "max_drift": 0.089548,
+            "reason": "wave1_integer_quantization"
+          }
+        ],
+        "total_waves": 1200,
+        "warmup_waves": 200,
+        "measured_waves": 1000,
+        "throughput_img_per_h": 70628.35,
+        "e2e_non_overlap_throughput_img_per_h": 70316.33,
+        "mean_ms": 407.768,
+        "batch_prep_ms_mean": 0.589,
+        "e2e_no_sched_ms_mean": 409.309,
+        "e2e_with_sched_ms_mean": 409.578,
+        "p95_ms": 587.182,
+        "p99_ms": 970.325,
+        "est_idle_ms": 10.376,
+        "peak_memory_gb": 16.817,
+        "violating_waves_from_step1": 1,
+        "first_22_waves_violations": 1,
+        "post_22_waves_violations": 0,
+        "peak_mid_drift_after_w22": 0.030822,
+        "measured_window_max_drift": 0.003651,
+        "measured_window_kl": 0.00044107,
+        "mean_loss": 0.118752,
+        "wall_seconds": 494.87
+      }
+    ]
+  }
+}

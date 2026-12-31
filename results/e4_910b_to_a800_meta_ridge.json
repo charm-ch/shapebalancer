@@ -1,0 +1,77 @@
+{
+  "adapt_fraction": null,
+  "adapt_global_steps": 8,
+  "c6_adaptation": "meta_ridge",
+  "c6_alpha": 1.0,
+  "experiment": "E4 cost model precision and overhead",
+  "few_shot_records": 24,
+  "sample_unit": "rank_record",
+  "source_episode_records": 2400,
+  "source_files": [
+    "artifacts/e4_a800_cuda_20261127/B10_full/seed_2027/profile.rank0.jsonl",
+    "artifacts/e4_a800_cuda_20261127/B10_full/seed_2028/profile.rank0.jsonl",
+    "artifacts/e4_a800_cuda_20261127/B10_full/seed_2029/profile.rank0.jsonl",
+    "profiles_910b/seed_2027/profile.rank0.jsonl",
+    "profiles_910b/seed_2028/profile.rank0.jsonl",
+    "profiles_910b/seed_2029/profile.rank0.jsonl"
+  ],
+  "split_leakage_groups": 0,
+  "split_mode": "few_shot",
+  "split_unit": "domain_workload_global_step",
+  "systems": [
+    {
+      "name": "AnalyticalPrior only",
+      "peak_mem_mape_pct": 13.2281,
+      "predict_latency_us": 6.8591,
+      "step_time_mape_pct": 192.7901,
+      "test_records": 2376,
+      "variant": "C1"
+    },
+    {
+      "name": "Ridge from-scratch few-shot",
+      "peak_mem_mape_pct": 7.3228,
+      "predict_latency_us": 15.4015,
+      "step_time_mape_pct": 7.6632,
+      "test_records": 2376,
+      "variant": "C2"
+    },
+    {
+      "name": "GBDT sklearn offline",
+      "peak_mem_mape_pct": 0.198,
+      "predict_latency_us": 648.2816,
+      "step_time_mape_pct": 0.9131,
+      "test_records": 2376,
+      "variant": "C3"
+    },
+    {
+      "name": "MLP 2-layer offline",
+      "peak_mem_mape_pct": 0.3579,
+      "predict_latency_us": 428.6909,
+      "step_time_mape_pct": 0.997,
+      "test_records": 2376,
+      "variant": "C4"
+    },
+    {
+      "name": "HW-conditioned ridge without meta-pretrain",
+      "peak_mem_mape_pct": 9.3901,
+      "predict_latency_us": 38.6999,
+      "step_time_mape_pct": 9.2587,
+      "test_records": 2376,
+      "variant": "C5"
+    },
+    {
+      "meta_pretrain_records": 2400,
+      "meta_pretrain_wall_ms": 156.1208,
+      "name": "Meta-initialized ridge few-shot",
+      "peak_mem_mape_pct": 1.3062,
+      "predict_latency_us": 39.2003,
+      "step_time_mape_pct": 5.5486,
+      "test_records": 2376,
+      "variant": "C6"
+    }
+  ],
+  "target_hardware": "a800",
+  "test_global_steps": 792,
+  "test_records": 2376,
+  "train_records": 2400
+}

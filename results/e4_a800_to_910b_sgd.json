@@ -1,0 +1,77 @@
+{
+  "adapt_fraction": null,
+  "adapt_global_steps": 8,
+  "c6_adaptation": "sgd",
+  "c6_alpha": null,
+  "experiment": "E4 cost model precision and overhead",
+  "few_shot_records": 24,
+  "sample_unit": "rank_record",
+  "source_episode_records": 2400,
+  "source_files": [
+    "artifacts/e4_a800_cuda_20261127/B10_full/seed_2027/profile.rank0.jsonl",
+    "artifacts/e4_a800_cuda_20261127/B10_full/seed_2028/profile.rank0.jsonl",
+    "artifacts/e4_a800_cuda_20261127/B10_full/seed_2029/profile.rank0.jsonl",
+    "profiles_910b/seed_2027/profile.rank0.jsonl",
+    "profiles_910b/seed_2028/profile.rank0.jsonl",
+    "profiles_910b/seed_2029/profile.rank0.jsonl"
+  ],
+  "split_leakage_groups": 0,
+  "split_mode": "few_shot",
+  "split_unit": "domain_workload_global_step",
+  "systems": [
+    {
+      "name": "AnalyticalPrior only",
+      "peak_mem_mape_pct": 9.1385,
+      "predict_latency_us": 7.2149,
+      "step_time_mape_pct": 92.4577,
+      "test_records": 2376,
+      "variant": "C1"
+    },
+    {
+      "name": "Ridge from-scratch few-shot",
+      "peak_mem_mape_pct": 7.0097,
+      "predict_latency_us": 15.8612,
+      "step_time_mape_pct": 2.4073,
+      "test_records": 2376,
+      "variant": "C2"
+    },
+    {
+      "name": "GBDT sklearn offline",
+      "peak_mem_mape_pct": 0.1829,
+      "predict_latency_us": 661.2514,
+      "step_time_mape_pct": 0.967,
+      "test_records": 2376,
+      "variant": "C3"
+    },
+    {
+      "name": "MLP 2-layer offline",
+      "peak_mem_mape_pct": 1.8423,
+      "predict_latency_us": 436.7873,
+      "step_time_mape_pct": 2.0914,
+      "test_records": 2376,
+      "variant": "C4"
+    },
+    {
+      "name": "HW-conditioned ridge without meta-pretrain",
+      "peak_mem_mape_pct": 6.4231,
+      "predict_latency_us": 40.0154,
+      "step_time_mape_pct": 2.3954,
+      "test_records": 2376,
+      "variant": "C5"
+    },
+    {
+      "meta_pretrain_records": 2400,
+      "meta_pretrain_wall_ms": 1451.592,
+      "name": "Meta-learned Reptile few-shot",
+      "peak_mem_mape_pct": 6.3968,
+      "predict_latency_us": 39.0763,
+      "step_time_mape_pct": 2.3705,
+      "test_records": 2376,
+      "variant": "C6"
+    }
+  ],
+  "target_hardware": "910b",
+  "test_global_steps": 821,
+  "test_records": 2376,
+  "train_records": 2400
+}

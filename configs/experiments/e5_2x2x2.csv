@@ -1,0 +1,9 @@
+cell,mpc,cost_model,cap,description
+m0_c0_k0,0,0,0,MPC off; cost-model warmup off; cap off
+m0_c0_k1,0,0,1,MPC off; cost-model warmup off; cap 1536
+m0_c1_k0,0,1,0,MPC off; cost-model warmup on; cap off
+m0_c1_k1,0,1,1,MPC off; cost-model warmup on; cap 1536
+m1_c0_k0,1,0,0,MPC on; cost-model warmup off; cap off
+m1_c0_k1,1,0,1,MPC on; cost-model warmup off; cap 1536
+m1_c1_k0,1,1,0,MPC on; cost-model warmup on; cap off
+m1_c1_k1,1,1,1,MPC on; cost-model warmup on; cap 1536 (full)
